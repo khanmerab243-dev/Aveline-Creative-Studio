@@ -37,24 +37,24 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
         <div className="max-w-3xl mb-14 md:mb-18">
           <div
             id="services-eyebrow"
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] text-[#D96B84] text-xs font-semibold uppercase tracking-[0.18em] mb-4"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] text-[#831D3D] text-xs font-semibold uppercase tracking-[0.18em] mb-4"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Our Services</span>
+            <Sparkles className="w-3.5 h-3.5 text-[#9E2A4B]" />
+            <span>Our Service</span>
           </div>
 
           <h2
             id="services-heading"
             className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-[#292326] tracking-tight leading-[1.15] mb-5"
           >
-            Everything you need to build a{' '}
-            <span className="font-serif italic font-normal text-[#D96B84]">
-              stronger digital presence.
+            Focused exclusively on{' '}
+            <span className="font-serif italic font-normal text-[#9E2A4B]">
+              Custom Website Development.
             </span>
           </h2>
 
           <p className="text-base sm:text-lg text-[#756B70] leading-[1.65]">
-            Comprehensive design and creative engineering services structured to transform your digital touchpoints into high-converting, memorable brand assets.
+            We build custom websites from the ground up—fast, responsive, and tailored to your exact business requirements without generic templates or bloated page builders.
           </p>
         </div>
 

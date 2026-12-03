@@ -39,7 +39,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onInquireProject }) => {
             </h2>
 
             <p className="text-base sm:text-lg text-[#756B70] leading-[1.65]">
-              A few examples of how thoughtful design can turn an idea into a digital experience.
+              Selected examples of Custom Website Development built for speed, responsiveness, and clean visual clarity.
             </p>
           </div>
 

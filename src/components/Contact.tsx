@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Mail, MapPin, Calendar, Clock, CheckCircle2, Send, Sparkles, Copy, Check } from 'lucide-react';
+import { Mail, MapPin, Clock, CheckCircle2, Send, Sparkles, Copy, Check, ArrowUpRight, Linkedin } from 'lucide-react';
 
 interface ContactProps {
   preselectedService?: string;
@@ -7,11 +7,12 @@ interface ContactProps {
 }
 
 export const Contact: React.FC<ContactProps> = ({ preselectedService, preselectedProject }) => {
+  const [currency, setCurrency] = useState<'USD' | 'PKR'>('USD');
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    projectType: 'Web Design',
-    budgetRange: '$5k - $10k',
+    projectType: 'Custom Website Development',
+    budgetRange: '$500 to $1,500',
     message: '',
   });
 
@@ -26,25 +27,45 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService, preselecte
     } else if (preselectedProject) {
       setFormData((prev) => ({
         ...prev,
-        message: `Hi Aveline team, I really admired your work on ${preselectedProject} and would love to discuss a project with a similar aesthetic and scope.`,
+        message: `Hi, I really admired your custom website work on ${preselectedProject} and would love to discuss a custom website build with a similar scope.`,
       }));
     }
   }, [preselectedService, preselectedProject]);
 
   const projectTypes = [
-    'Web Design',
-    'UI/UX Design',
-    'Branding',
-    'Creative Development',
-    'Full Experience',
+    'Custom Website Development',
+    'Responsive Web Architecture',
+    'Tailored Business Websites',
+    'Speed & Technical SEO Code',
+    'Portfolio / Landing Page',
   ];
 
-  const budgetRanges = [
-    '$3k - $5k',
-    '$5k - $10k',
-    '$10k - $20k',
-    '$20k+',
+  const usdBudgetRanges = [
+    '$500',
+    '$500 to $1,500',
+    '$1,500 to $3,000',
+    '$3,000+',
   ];
+
+  const pkrBudgetRanges = [
+    'PKR 30k to 60k',
+    'PKR 60k to 120k',
+    'PKR 120k to 250k',
+    'PKR 250k+',
+  ];
+
+  const budgetRanges = currency === 'USD' ? usdBudgetRanges : pkrBudgetRanges;
+
+  const handleCurrencyChange = (nextCurrency: 'USD' | 'PKR') => {
+    if (nextCurrency === currency) return;
+    const currentList = currency === 'USD' ? usdBudgetRanges : pkrBudgetRanges;
+    const nextList = nextCurrency === 'USD' ? usdBudgetRanges : pkrBudgetRanges;
+    const currentIndex = currentList.indexOf(formData.budgetRange);
+    const mappedRange = nextList[currentIndex >= 0 ? currentIndex : 1];
+
+    setCurrency(nextCurrency);
+    setFormData((prev) => ({ ...prev, budgetRange: mappedRange }));
+  };
 
   const validate = () => {
     const errs: { [key: string]: string } = {};
@@ -81,17 +102,18 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService, preselecte
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText('hello@avelinestudio.design');
+    navigator.clipboard.writeText('khanmerab243@gmail.com');
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 2000);
   };
 
   const handleReset = () => {
+    setCurrency('USD');
     setFormData({
       name: '',
       email: '',
-      projectType: 'Web Design',
-      budgetRange: '$5k - $10k',
+      projectType: 'Custom Website Development',
+      budgetRange: '$500 to $1,500',
       message: '',
     });
     setIsSubmitted(false);
@@ -107,62 +129,111 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService, preselecte
           <div className="lg:col-span-5 flex flex-col">
             <div
               id="contact-eyebrow"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] text-[#D96B84] text-xs font-semibold uppercase tracking-[0.18em] mb-4 self-start"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] text-[#831D3D] text-xs font-semibold uppercase tracking-[0.18em] mb-4 self-start"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Start A Project</span>
+              <Sparkles className="w-3.5 h-3.5 text-[#9E2A4B]" />
+              <span>Custom Website Development</span>
             </div>
 
             <h2
               id="contact-heading"
               className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-[#292326] tracking-tight leading-[1.15] mb-5"
             >
-              Let's create something{' '}
-              <span className="font-serif italic font-normal text-[#D96B84]">
-                meaningful.
+              Let's build your{' '}
+              <span className="font-serif italic font-normal text-[#9E2A4B]">
+                custom website.
               </span>
             </h2>
 
             <p className="text-base sm:text-lg text-[#756B70] leading-[1.65] mb-8">
-              Whether you are ready to launch a new brand, completely elevate your web presence, or explore creative direction, we would love to hear about your vision.
+              Ready to launch a fast, responsive custom website tailored to your goals? Share your project details below or connect directly via Gmail or LinkedIn.
             </p>
 
             {/* Direct Studio Details Cards */}
             <div className="space-y-4 mb-8">
               
-              {/* Email with copy button */}
-              <div className="bg-[#FFFFFF] p-4 sm:p-5 rounded-2xl border border-[#F0DDE1] shadow-xs flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FCE5E9] text-[#D96B84] flex items-center justify-center shrink-0">
+              {/* Gmail Direct Link & Copy Button */}
+              <div className="bg-[#FFFFFF] p-4 sm:p-5 rounded-2xl border border-[#F0DDE1] shadow-xs flex items-center justify-between gap-3 hover:border-[#F7C8D3] transition-colors">
+                <a
+                  href="mailto:khanmerab243@gmail.com"
+                  id="contact-gmail-link"
+                  className="flex items-center gap-3 min-w-0 group flex-1"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-[#FCE5E9] border border-[#F7C8D3] text-[#831D3D] flex items-center justify-center shrink-0 group-hover:bg-[#9E2A4B] group-hover:text-white transition-colors">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[11px] font-semibold text-[#756B70] uppercase tracking-wider block">
-                      Direct Inquiries
+                      Gmail Direct
                     </span>
-                    <a
-                      href="mailto:hello@avelinestudio.design"
-                      className="text-sm sm:text-base font-semibold text-[#292326] hover:text-[#D96B84] transition-colors"
-                    >
-                      hello@avelinestudio.design
-                    </a>
+                    <span className="text-sm sm:text-base font-semibold text-[#831D3D] group-hover:text-[#9E2A4B] transition-colors truncate block">
+                      khanmerab243@gmail.com
+                    </span>
                   </div>
-                </div>
+                </a>
 
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="p-2 rounded-lg text-[#756B70] hover:text-[#292326] hover:bg-[#FCE5E9] transition-colors"
-                  title="Copy email to clipboard"
-                  aria-label="Copy email address"
+                  className="p-2.5 rounded-xl bg-[#FFF9F8] border border-[#F0DDE1] text-[#831D3D] hover:bg-[#FCE5E9] transition-colors shrink-0 cursor-pointer"
+                  title="Copy Gmail address to clipboard"
+                  aria-label="Copy Gmail address"
                 >
                   {copiedEmail ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                 </button>
               </div>
 
+              {/* LinkedIn Profile Direct Link */}
+              <a
+                href="https://www.linkedin.com/in/meerab-khan-680951430"
+                target="_blank"
+                rel="noopener noreferrer"
+                id="contact-linkedin-link"
+                className="group bg-[#FFFFFF] p-4 sm:p-5 rounded-2xl border border-[#F0DDE1] shadow-xs flex items-center justify-between gap-3 hover:border-[#F7C8D3] hover:bg-[#FFF9F8] transition-all"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-11 h-11 rounded-xl bg-[#FCE5E9] border border-[#F7C8D3] text-[#831D3D] flex items-center justify-center shrink-0 group-hover:bg-[#9E2A4B] group-hover:text-white transition-colors">
+                    <Linkedin className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-semibold text-[#756B70] uppercase tracking-wider block">
+                      LinkedIn Profile
+                    </span>
+                    <span className="text-sm sm:text-base font-semibold text-[#831D3D] group-hover:text-[#9E2A4B] transition-colors truncate block">
+                      linkedin.com/in/meerab-khan-680951430
+                    </span>
+                  </div>
+                </div>
+                <span className="w-9 h-9 rounded-xl bg-[#FCE5E9] text-[#831D3D] flex items-center justify-center shrink-0 group-hover:bg-[#9E2A4B] group-hover:text-white transition-colors">
+                  <ArrowUpRight className="w-4 h-4" />
+                </span>
+              </a>
+
+              {/* Quick Direct Action Buttons (LinkedIn & Gmail Only) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <a
+                  href="mailto:khanmerab243@gmail.com"
+                  id="contact-btn-gmail"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#9E2A4B] text-white text-sm font-medium shadow-[0_4px_14px_rgba(158,42,75,0.22)] hover:bg-[#831D3D] transition-all whitespace-nowrap"
+                >
+                  <Mail className="w-4 h-4 shrink-0" />
+                  <span>Email via Gmail</span>
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/meerab-khan-680951430"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="contact-btn-linkedin"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] text-[#831D3D] text-sm font-semibold hover:bg-[#F7C8D3] transition-all whitespace-nowrap"
+                >
+                  <Linkedin className="w-4 h-4 shrink-0" />
+                  <span>Connect on LinkedIn</span>
+                </a>
+              </div>
+
               {/* Studio Location */}
               <div className="bg-[#FFFFFF] p-4 sm:p-5 rounded-2xl border border-[#F0DDE1] shadow-xs flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FCE5E9] text-[#D96B84] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#FCE5E9] text-[#831D3D] flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
@@ -170,14 +241,14 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService, preselecte
                     Location
                   </span>
                   <span className="text-sm sm:text-base font-medium text-[#292326]">
-                    Paris, France • Collaborating Globally
+                    Islamabad, Pakistan • Collaborating Globally
                   </span>
                 </div>
               </div>
 
               {/* Availability & Turnaround */}
               <div className="bg-[#FFFFFF] p-4 sm:p-5 rounded-2xl border border-[#F0DDE1] shadow-xs flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#FCE5E9] text-[#D96B84] flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-[#FCE5E9] text-[#831D3D] flex items-center justify-center shrink-0">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
@@ -301,8 +372,8 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService, preselecte
                             onClick={() => setFormData({ ...formData, projectType: type })}
                             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${
                               isSelected
-                                ? 'bg-[#D96B84] text-white shadow-xs'
-                                : 'bg-[#FFF9F8] border border-[#F0DDE1] text-[#756B70] hover:text-[#292326] hover:border-[#F7C8D3]'
+                                ? 'bg-[#9E2A4B] text-white shadow-xs'
+                                : 'bg-[#FFF9F8] border border-[#F0DDE1] text-[#756B70] hover:text-[#831D3D] hover:border-[#F7C8D3]'
                             }`}
                           >
                             {type}
@@ -312,11 +383,40 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService, preselecte
                     </div>
                   </div>
 
-                  {/* Budget Range Select Pills */}
+                  {/* Budget Range Select Pills with USD / PKR Toggle */}
                   <div>
-                    <label className="block text-xs font-semibold text-[#292326] uppercase tracking-wider mb-2">
-                      Anticipated Budget
-                    </label>
+                    <div className="flex items-center gap-3 mb-2">
+                      <label className="block text-xs font-semibold text-[#292326] uppercase tracking-wider">
+                        Anticipated Budget
+                      </label>
+
+                      <div
+                        role="group"
+                        aria-label="Select budget currency"
+                        className="inline-flex items-center bg-[#FCE5E9]/70 border border-[#F7C8D3] rounded-full p-0.5 shadow-2xs"
+                      >
+                        {(['USD', 'PKR'] as const).map((curr) => {
+                          const isActive = currency === curr;
+                          return (
+                            <button
+                              key={curr}
+                              type="button"
+                              id={`currency-toggle-${curr.toLowerCase()}`}
+                              aria-pressed={isActive}
+                              onClick={() => handleCurrencyChange(curr)}
+                              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
+                                isActive
+                                  ? 'bg-[#9E2A4B] text-white shadow-xs'
+                                  : 'text-[#756B70] hover:text-[#831D3D]'
+                              }`}
+                            >
+                              {curr}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
                     <div className="flex flex-wrap gap-2">
                       {budgetRanges.map((range) => {
                         const isSelected = formData.budgetRange === range;
@@ -327,8 +427,8 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService, preselecte
                             onClick={() => setFormData({ ...formData, budgetRange: range })}
                             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 cursor-pointer ${
                               isSelected
-                                ? 'bg-[#D96B84] text-white shadow-xs'
-                                : 'bg-[#FFF9F8] border border-[#F0DDE1] text-[#756B70] hover:text-[#292326] hover:border-[#F7C8D3]'
+                                ? 'bg-[#9E2A4B] text-white shadow-xs'
+                                : 'bg-[#FFF9F8] border border-[#F0DDE1] text-[#756B70] hover:text-[#831D3D] hover:border-[#F7C8D3]'
                             }`}
                           >
                             {range}
@@ -372,7 +472,7 @@ export const Contact: React.FC<ContactProps> = ({ preselectedService, preselecte
                       type="submit"
                       disabled={isSubmitting}
                       id="contact-submit-button"
-                      className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#D96B84] text-white font-sans text-sm font-medium shadow-[0_4px_16px_rgba(217,107,132,0.3)] hover:bg-[#B64761] hover:shadow-[0_6px_22px_rgba(217,107,132,0.4)] hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 transition-all duration-200 cursor-pointer"
+                      className="group inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#9E2A4B] text-white font-sans text-sm font-medium shadow-[0_4px_16px_rgba(158,42,75,0.28)] hover:bg-[#831D3D] hover:shadow-[0_6px_22px_rgba(131,29,61,0.38)] hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-70 transition-all duration-200 cursor-pointer"
                     >
                       {isSubmitting ? (
                         <>

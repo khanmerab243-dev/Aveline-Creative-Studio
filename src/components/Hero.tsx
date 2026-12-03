@@ -52,10 +52,10 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewWork }) => {
             {/* Eyebrow Label */}
             <div
               id="hero-eyebrow"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] text-[#D96B84] text-xs font-semibold uppercase tracking-[0.18em] mb-6 shadow-xs"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] text-[#831D3D] text-xs font-semibold uppercase tracking-[0.18em] mb-6 shadow-xs"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Creative Digital Studio</span>
+              <Sparkles className="w-3.5 h-3.5 text-[#9E2A4B]" />
+              <span>Custom Website Development</span>
             </div>
 
             {/* Headline */}
@@ -63,11 +63,11 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewWork }) => {
               id="hero-main-heading"
               className="font-sans font-bold text-4xl sm:text-5xl md:text-6xl lg:text-[4.1rem] leading-[1.08] tracking-[-0.03em] text-[#292326] mb-6"
             >
-              We turn{' '}
-              <span className="font-serif italic font-normal text-[#D96B84] relative inline-block">
-                bold ideas
+              We build{' '}
+              <span className="font-serif italic font-normal text-[#9E2A4B] relative inline-block">
+                custom websites
                 <svg
-                  className="absolute left-0 -bottom-1 w-full h-2 text-[#F7C8D3]/80"
+                  className="absolute left-0 -bottom-1 w-full h-2 text-[#F7C8D3]/90"
                   viewBox="0 0 100 12"
                   fill="none"
                   preserveAspectRatio="none"
@@ -80,7 +80,7 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewWork }) => {
                   />
                 </svg>
               </span>{' '}
-              into beautiful digital experiences.
+              that perform effortlessly.
             </h1>
 
             {/* Supporting Paragraph */}
@@ -88,27 +88,28 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewWork }) => {
               id="hero-subtext"
               className="font-sans text-base sm:text-lg md:text-xl text-[#756B70] leading-[1.65] max-w-2xl mb-8"
             >
-              We create thoughtful websites, bespoke digital experiences, brand identities,
-              and strategic creative solutions for ambitious businesses and visionary creators who value craft.
+              Specializing exclusively in Custom Website Development—crafting fast, responsive, hand-coded websites tailored to your goals for mobile and desktop visitors.
             </p>
 
             {/* CTAs */}
             <div className="flex flex-wrap items-center gap-4 mb-8">
               <button
+                type="button"
                 onClick={onStartProject}
                 id="hero-cta-primary"
-                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#D96B84] text-white font-sans text-base font-medium shadow-[0_6px_20px_rgba(217,107,132,0.3)] hover:bg-[#B64761] hover:shadow-[0_8px_25px_rgba(217,107,132,0.4)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
+                className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#9E2A4B] text-white font-sans text-base font-medium shadow-[0_6px_20px_rgba(158,42,75,0.28)] hover:bg-[#831D3D] hover:shadow-[0_8px_25px_rgba(131,29,61,0.38)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer"
               >
                 <span>Start a Project</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </button>
 
               <button
+                type="button"
                 onClick={onViewWork}
                 id="hero-cta-secondary"
-                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FFFFFF] border border-[#F0DDE1] text-[#292326] font-sans text-base font-medium hover:border-[#D96B84] hover:bg-[#FCE5E9]/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer shadow-xs"
+                className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#FFFFFF] border border-[#F7C8D3] text-[#831D3D] font-sans text-base font-medium hover:border-[#9E2A4B] hover:bg-[#FCE5E9] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer shadow-xs"
               >
-                <Eye className="w-4 h-4 text-[#D96B84]" />
+                <Eye className="w-4 h-4 text-[#9E2A4B]" />
                 <span>View Our Work</span>
               </button>
             </div>
@@ -118,11 +119,11 @@ export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewWork }) => {
               id="hero-trust-row"
               className="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm font-medium text-[#756B70] bg-[#FFFFFF]/70 px-4 py-2 rounded-full border border-[#F0DDE1] shadow-xs"
             >
-              <span>Web Design</span>
-              <span className="text-[#D96B84] text-xs">✦</span>
-              <span>Branding</span>
-              <span className="text-[#D96B84] text-xs">✦</span>
-              <span>Digital Experiences</span>
+              <span>Custom Website Development</span>
+              <span className="text-[#9E2A4B] text-xs">✦</span>
+              <span>Responsive Code</span>
+              <span className="text-[#9E2A4B] text-xs">✦</span>
+              <span>Fast Performance</span>
             </div>
           </div>
 

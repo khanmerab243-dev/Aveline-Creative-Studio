@@ -1,6 +1,7 @@
 import React from 'react';
 import { navigationLinks } from '../data/studioData';
-import { ArrowUp, Heart, Sparkles } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
+import { ArrowUp, Sparkles, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -32,34 +33,25 @@ export const Footer: React.FC = () => {
             <a
               href="#home"
               onClick={(e) => handleNavClick(e, '#home')}
-              className="flex items-center gap-2.5 mb-4 group"
+              className="group inline-flex items-center mb-4"
+              aria-label="Aveline Creative Studio — Back to top"
             >
-              <div className="w-8 h-8 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] flex items-center justify-center text-[#D96B84] shadow-xs group-hover:bg-[#F7C8D3] transition-colors">
-                <span className="text-xs font-serif font-bold">✦</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-xl font-bold tracking-tight text-[#292326]">
-                  Aveline
-                </span>
-                <span className="text-[10px] tracking-[0.2em] uppercase font-sans text-[#756B70]">
-                  Creative Studio
-                </span>
-              </div>
+              <BrandLogo />
             </a>
 
             <p className="text-sm text-[#756B70] leading-[1.65] max-w-sm mb-6">
-              A boutique digital studio creating thoughtful websites, elevated brand identities, and memorable digital experiences for visionary brands worldwide.
+              Focused exclusively on Custom Website Development—building fast, responsive, hand-coded websites for businesses and creators worldwide.
             </p>
 
-            <div className="inline-flex items-center gap-2 text-xs text-[#D96B84] bg-[#FFFFFF] px-3.5 py-1.5 rounded-full border border-[#F7C8D3] shadow-xs">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 text-xs text-[#831D3D] bg-[#FFFFFF] px-3.5 py-1.5 rounded-full border border-[#F7C8D3] shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#9E2A4B]" />
               <span>Crafted with intention & care</span>
             </div>
           </div>
 
           {/* Navigation Links Column */}
           <div className="lg:col-span-2">
-            <h4 className="font-serif font-bold text-sm text-[#292326] uppercase tracking-wider mb-4">
+            <h4 className="font-serif font-bold text-sm text-[#831D3D] uppercase tracking-wider mb-4">
               Explore
             </h4>
             <ul className="space-y-2.5">
@@ -68,7 +60,7 @@ export const Footer: React.FC = () => {
                   <a
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    className="text-sm text-[#756B70] hover:text-[#D96B84] transition-colors"
+                    className="text-sm text-[#756B70] hover:text-[#9E2A4B] transition-colors"
                   >
                     {link.name}
                   </a>
@@ -79,58 +71,58 @@ export const Footer: React.FC = () => {
 
           {/* Services Column */}
           <div className="lg:col-span-2">
-            <h4 className="font-serif font-bold text-sm text-[#292326] uppercase tracking-wider mb-4">
-              Capabilities
+            <h4 className="font-serif font-bold text-sm text-[#831D3D] uppercase tracking-wider mb-4">
+              Custom Website Development
             </h4>
             <ul className="space-y-2.5 text-sm text-[#756B70]">
-              <li>Web Design</li>
-              <li>UI/UX Interfaces</li>
-              <li>Brand Identity</li>
-              <li>Creative Development</li>
-              <li>Design Systems</li>
+              <li>Custom Frontend Code</li>
+              <li>Responsive Web Layouts</li>
+              <li>Business & Portfolio Sites</li>
+              <li>Interactive Web Apps</li>
+              <li>Speed & Technical SEO</li>
             </ul>
           </div>
 
-          {/* Connect & Socials Column */}
+          {/* Connect Column (LinkedIn & Gmail Only) */}
           <div className="lg:col-span-3 flex flex-col justify-between">
             <div>
-              <h4 className="font-serif font-bold text-sm text-[#292326] uppercase tracking-wider mb-4">
+              <h4 className="font-serif font-bold text-sm text-[#831D3D] uppercase tracking-wider mb-4">
                 Connect
               </h4>
               <p className="text-sm text-[#756B70] mb-4">
-                Follow our creative journey and recent case studies across channels.
+                Reach out directly on LinkedIn or send an email via Gmail.
               </p>
 
-              {/* Social Links */}
-              <div className="flex items-center gap-2">
-                {[
-                  { name: 'Instagram', label: 'IG', href: 'https://instagram.com' },
-                  { name: 'Dribbble', label: 'DR', href: 'https://dribbble.com' },
-                  { name: 'LinkedIn', label: 'IN', href: 'https://linkedin.com' },
-                  { name: 'Twitter', label: 'X', href: 'https://x.com' },
-                ].map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.name}
-                    className="w-9 h-9 rounded-full bg-[#FFFFFF] border border-[#F0DDE1] text-xs font-semibold text-[#756B70] hover:text-[#D96B84] hover:border-[#F7C8D3] hover:bg-[#FCE5E9] flex items-center justify-center transition-all shadow-xs"
-                  >
-                    {social.label}
-                  </a>
-                ))}
-              </div>
-            </div>
+              {/* Clickable LinkedIn & Gmail Buttons */}
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
+                <a
+                  href="https://www.linkedin.com/in/meerab-khan-680951430"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="footer-linkedin-link"
+                  aria-label="Visit Meerab Khan on LinkedIn"
+                  className="inline-flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-full bg-[#FFFFFF] border border-[#F7C8D3] text-xs font-semibold text-[#831D3D] hover:bg-[#9E2A4B] hover:text-white hover:border-[#9E2A4B] transition-all shadow-xs"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Linkedin className="w-4 h-4 shrink-0" />
+                    <span>LinkedIn Profile</span>
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </a>
 
-            <div className="mt-6">
-              <span className="text-xs text-[#756B70]">Direct contact:</span>
-              <a
-                href="mailto:hello@avelinestudio.design"
-                className="block text-sm font-semibold text-[#292326] hover:text-[#D96B84] transition-colors"
-              >
-                hello@avelinestudio.design
-              </a>
+                <a
+                  href="mailto:khanmerab243@gmail.com"
+                  id="footer-gmail-link"
+                  aria-label="Send an email to khanmerab243@gmail.com"
+                  className="inline-flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] text-xs font-semibold text-[#831D3D] hover:bg-[#9E2A4B] hover:text-white hover:border-[#9E2A4B] transition-all shadow-xs"
+                >
+                  <span className="inline-flex items-center gap-2 truncate">
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span className="truncate">khanmerab243@gmail.com</span>
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              </div>
             </div>
           </div>
 
@@ -152,11 +144,12 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-6">
-            <span>Paris • Worldwide</span>
+            <span>Islamabad, Pakistan • Worldwide</span>
             <button
+              type="button"
               onClick={scrollToTop}
               id="back-to-top-button"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D96B84] hover:text-[#B64761] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E2A4B] hover:text-[#831D3D] transition-colors cursor-pointer"
             >
               <span>Back to top</span>
               <ArrowUp className="w-3.5 h-3.5" />

@@ -55,15 +55,15 @@ export const WhyUs: React.FC = () => {
                 id="why-us-heading"
                 className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-[#292326] tracking-tight leading-[1.15] mb-6"
               >
-                Design that{' '}
-                <span className="font-serif italic font-normal text-[#D96B84]">
-                  looks good
+                Custom websites that{' '}
+                <span className="font-serif italic font-normal text-[#9E2A4B]">
+                  look refined
                 </span>{' '}
-                and works hard.
+                and perform fast.
               </h2>
 
               <p className="text-base sm:text-lg text-[#756B70] leading-[1.65] mb-10">
-                We believe you shouldn't have to choose between editorial beauty and commercial results. Here is why founders and creative leaders choose Aveline:
+                You shouldn't have to compromise between visual elegance and clean engineering. Here is why clients choose us for Custom Website Development:
               </p>
 
               {/* 4 Benefits Grid */}
@@ -102,15 +102,15 @@ export const WhyUs: React.FC = () => {
 
               {/* Floating Quote Card */}
               <div className="mt-6 bg-[#FFFFFF] rounded-2xl border border-[#F0DDE1] p-6 shadow-md w-full max-w-sm">
-                <div className="flex items-center gap-2 text-xs font-serif italic text-[#D96B84] mb-2">
+                <div className="flex items-center gap-2 text-xs font-serif italic text-[#9E2A4B] mb-2">
                   <Heart className="w-3.5 h-3.5 fill-current" />
-                  <span>The Studio Promise</span>
+                  <span>The Development Promise</span>
                 </div>
                 <p className="font-serif text-base text-[#292326] italic leading-snug">
-                  “No bloated decks, no generic cookie-cutter templates. Just honest creative partnership and elevated craft.”
+                  “No bloated plugins, no cookie-cutter templates. Just clean, custom-built websites engineered for speed and clarity.”
                 </p>
                 <p className="text-[11px] uppercase tracking-wider text-[#756B70] mt-3 font-semibold">
-                  Aveline Studio Standard
+                  Custom Website Development Standard
                 </p>
               </div>
 

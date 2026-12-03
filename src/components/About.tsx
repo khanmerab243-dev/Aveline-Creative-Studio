@@ -18,59 +18,59 @@ export const About: React.FC = () => {
           <div className="lg:col-span-6 flex flex-col items-start">
             <div
               id="about-eyebrow"
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] text-[#D96B84] text-xs font-semibold uppercase tracking-[0.18em] mb-5"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] text-[#831D3D] text-xs font-semibold uppercase tracking-[0.18em] mb-5"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>What We Do</span>
+              <Sparkles className="w-3.5 h-3.5 text-[#9E2A4B]" />
+              <span>Custom Website Development</span>
             </div>
 
             <h2
               id="about-heading"
               className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl text-[#292326] tracking-tight leading-[1.15] mb-6"
             >
-              Thoughtful design,{' '}
-              <span className="font-serif italic font-normal text-[#D96B84]">
+              Custom websites,{' '}
+              <span className="font-serif italic font-normal text-[#9E2A4B]">
                 built for real people.
               </span>
             </h2>
 
             <div className="space-y-4 text-base sm:text-lg text-[#756B70] leading-[1.7]">
               <p>
-                At Aveline Creative, we believe a great website is more than a digital business card—it is an evocative, memorable environment where your brand's unique ethos comes to life.
+                At Aveline Creative Studio, we specialize exclusively in Custom Website Development—building clean, bespoke websites engineered from scratch around your exact business goals.
               </p>
               <p>
-                We merge boundless artistic intuition with rigorous digital strategy, usability research, and modern frontend technology. Every layout rhythm, color palette, and micro-interaction is intentionally calibrated to resonate emotionally while driving clear business results.
+                Every layout, responsive breakpoint, and interactive element is hand-crafted with modern frontend technology for fast load times, clear readability, and reliable performance across mobile phones and laptops.
               </p>
             </div>
 
             {/* Quality Pillars */}
             <div className="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-[#F0DDE1] w-full">
               <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-full bg-[#FCE5E9] text-[#D96B84] flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-full bg-[#FCE5E9] text-[#831D3D] flex items-center justify-center shrink-0">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
-                <span className="text-sm font-medium text-[#292326]">Bespoke Craftsmanship</span>
+                <span className="text-sm font-medium text-[#292326]">100% Custom Code</span>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-full bg-[#FCE5E9] text-[#D96B84] flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-full bg-[#FCE5E9] text-[#831D3D] flex items-center justify-center shrink-0">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
                 <span className="text-sm font-medium text-[#292326]">Mobile-First Usability</span>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-full bg-[#FCE5E9] text-[#D96B84] flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-full bg-[#FCE5E9] text-[#831D3D] flex items-center justify-center shrink-0">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
                 <span className="text-sm font-medium text-[#292326]">Clean, Scalable Code</span>
               </div>
 
               <div className="flex items-center gap-2.5">
-                <div className="w-6 h-6 rounded-full bg-[#FCE5E9] text-[#D96B84] flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-full bg-[#FCE5E9] text-[#831D3D] flex items-center justify-center shrink-0">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                 </div>
-                <span className="text-sm font-medium text-[#292326]">Collaborative Process</span>
+                <span className="text-sm font-medium text-[#292326]">SEO-Ready Structure</span>
               </div>
             </div>
           </div>
@@ -84,25 +84,25 @@ export const About: React.FC = () => {
               {/* Corner decorative stamp */}
               <div className="flex items-center justify-between pb-6 mb-6 border-b border-[#F0DDE1]/80">
                 <div className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-xl bg-[#FCE5E9] flex items-center justify-center text-[#D96B84]">
+                  <div className="w-9 h-9 rounded-xl bg-[#FCE5E9] flex items-center justify-center text-[#831D3D]">
                     <Compass className="w-4 h-4" />
                   </div>
                   <div>
                     <span className="text-xs font-semibold text-[#292326] uppercase tracking-wider block">
-                      Studio Manifesto
+                      Development Standard
                     </span>
-                    <span className="text-[11px] text-[#756B70]">Intention over trend</span>
+                    <span className="text-[11px] text-[#756B70]">Custom code over templates</span>
                   </div>
                 </div>
 
-                <span className="text-xs font-serif italic text-[#D96B84] bg-[#FCE5E9] px-3 py-1 rounded-full border border-[#F7C8D3]">
+                <span className="text-xs font-serif italic text-[#831D3D] bg-[#FCE5E9] px-3 py-1 rounded-full border border-[#F7C8D3]">
                   Est. 2024
                 </span>
               </div>
 
               {/* Short Statement */}
               <blockquote className="font-serif text-xl sm:text-2xl text-[#292326] leading-snug mb-8">
-                “We combine artistic elegance with modern usability to create digital products that feel effortless and look timeless.”
+                “We focus solely on Custom Website Development—combining clean frontend engineering with smooth usability so every website feels effortless.”
               </blockquote>
 
               {/* Statistics Grid */}

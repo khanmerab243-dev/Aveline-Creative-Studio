@@ -109,8 +109,8 @@ export const Process: React.FC = () => {
         {/* Process Guarantee Footnote */}
         <div className="mt-12 text-center">
           <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#756B70] bg-[#FFFFFF] px-5 py-2.5 rounded-full border border-[#F0DDE1] shadow-xs">
-            <CheckCircle className="w-4 h-4 text-[#D96B84]" />
-            <span>Structured sprint cadence with weekly Figma prototypes & video walkthroughs.</span>
+            <CheckCircle className="w-4 h-4 text-[#9E2A4B]" />
+            <span>Structured development cadence with live staging previews & responsive QA checks.</span>
           </div>
         </div>
 
