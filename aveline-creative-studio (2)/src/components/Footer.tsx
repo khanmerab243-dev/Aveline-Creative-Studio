@@ -1,0 +1,163 @@
+import React from 'react';
+import { navigationLinks } from '../data/studioData';
+import { BrandLogo } from './BrandLogo';
+import { ArrowUp, Sparkles, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
+
+export const Footer: React.FC = () => {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.replace('#', '');
+    const element = document.getElementById(targetId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  return (
+    <footer className="bg-[#FFF4F6] border-t border-[#F0DDE1] pt-16 pb-12 relative overflow-hidden">
+      {/* Decorative vector */}
+      <div
+        className="absolute top-0 right-1/4 w-96 h-96 bg-[#FCE5E9]/50 rounded-full blur-3xl pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-14 border-b border-[#F0DDE1]">
+          
+          {/* Brand & Studio Bio */}
+          <div className="lg:col-span-5 flex flex-col items-start">
+            <a
+              href="#home"
+              onClick={(e) => handleNavClick(e, '#home')}
+              className="group inline-flex items-center mb-4"
+              aria-label="Aveline Creative Studio — Back to top"
+            >
+              <BrandLogo />
+            </a>
+
+            <p className="text-sm text-[#756B70] leading-[1.65] max-w-sm mb-6">
+              Focused exclusively on Custom Website Development—building fast, responsive, hand-coded websites for businesses and creators worldwide.
+            </p>
+
+            <div className="inline-flex items-center gap-2 text-xs text-[#831D3D] bg-[#FFFFFF] px-3.5 py-1.5 rounded-full border border-[#F7C8D3] shadow-xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#9E2A4B]" />
+              <span>Crafted with intention & care</span>
+            </div>
+          </div>
+
+          {/* Navigation Links Column */}
+          <div className="lg:col-span-2">
+            <h4 className="font-serif font-bold text-sm text-[#831D3D] uppercase tracking-wider mb-4">
+              Explore
+            </h4>
+            <ul className="space-y-2.5">
+              {navigationLinks.map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className="text-sm text-[#756B70] hover:text-[#9E2A4B] transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Services Column */}
+          <div className="lg:col-span-2">
+            <h4 className="font-serif font-bold text-sm text-[#831D3D] uppercase tracking-wider mb-4">
+              Custom Website Development
+            </h4>
+            <ul className="space-y-2.5 text-sm text-[#756B70]">
+              <li>Custom Frontend Code</li>
+              <li>Responsive Web Layouts</li>
+              <li>Business & Portfolio Sites</li>
+              <li>Interactive Web Apps</li>
+              <li>Speed & Technical SEO</li>
+            </ul>
+          </div>
+
+          {/* Connect Column (LinkedIn & Gmail Only) */}
+          <div className="lg:col-span-3 flex flex-col justify-between">
+            <div>
+              <h4 className="font-serif font-bold text-sm text-[#831D3D] uppercase tracking-wider mb-4">
+                Connect
+              </h4>
+              <p className="text-sm text-[#756B70] mb-4">
+                Reach out directly on LinkedIn or send an email via Gmail.
+              </p>
+
+              {/* Clickable LinkedIn & Gmail Buttons */}
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-2.5">
+                <a
+                  href="https://www.linkedin.com/in/meerab-khan-680951430"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  id="footer-linkedin-link"
+                  aria-label="Visit Meerab Khan on LinkedIn"
+                  className="inline-flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-full bg-[#FFFFFF] border border-[#F7C8D3] text-xs font-semibold text-[#831D3D] hover:bg-[#9E2A4B] hover:text-white hover:border-[#9E2A4B] transition-all shadow-xs"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Linkedin className="w-4 h-4 shrink-0" />
+                    <span>LinkedIn Profile</span>
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </a>
+
+                <a
+                  href="mailto:khanmerab243@gmail.com"
+                  id="footer-gmail-link"
+                  aria-label="Send an email to khanmerab243@gmail.com"
+                  className="inline-flex items-center justify-between gap-2.5 px-4 py-2.5 rounded-full bg-[#FCE5E9] border border-[#F7C8D3] text-xs font-semibold text-[#831D3D] hover:bg-[#9E2A4B] hover:text-white hover:border-[#9E2A4B] transition-all shadow-xs"
+                >
+                  <span className="inline-flex items-center gap-2 truncate">
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span className="truncate">khanmerab243@gmail.com</span>
+                  </span>
+                  <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#756B70]">
+          <div className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center sm:justify-start">
+            <p>© 2026 Aveline Creative Studio. All rights reserved.</p>
+            <span className="hidden sm:inline text-[#E5D4D7]">•</span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('open-cookie-preferences'))}
+              id="open-cookie-settings-button"
+              className="text-[#756B70] hover:text-[#D96B84] transition-colors underline-offset-2 hover:underline cursor-pointer"
+            >
+              Cookie Settings
+            </button>
+          </div>
+
+          <div className="flex items-center gap-6">
+            <span>Islamabad, Pakistan • Worldwide</span>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              id="back-to-top-button"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9E2A4B] hover:text-[#831D3D] transition-colors cursor-pointer"
+            >
+              <span>Back to top</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+  );
+};
